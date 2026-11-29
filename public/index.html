@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120E08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icone.svg">
+<link rel="apple-touch-icon" href="/icone.svg">
+<title>Pirilampo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Doto:wght@900&display=swap">
+<style>
+:root{
+  --bg:#120E08; --surface:#1B160F; --ink:#F1DFB8; --ink-2:#B49E76; --rule:#3B301F;
+  --ambar:#FFB000; --verde:#63C592; --azul:#6FB2FF; --rosa:#FF8FC0; --sos:#FF8370;
+  --f:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --dot:"Doto","Atkinson Hyperlegible Next",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.4;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0);overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+[hidden]{display:none!important}
+.tela{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:18px;padding-block:20px}
+.marca{font-family:var(--dot);font-weight:900;font-size:clamp(2.2rem,11vw,3.4rem);line-height:.9;letter-spacing:.02em}
+.marca i{font-style:normal;color:var(--ambar)}
+.pais{font-size:.95rem;color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+.pais b{color:var(--ink)}
+label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--ink-2)}
+input[type=text]{background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:1.1rem;color:var(--ink);text-transform:none}
+#codigoIn{text-transform:uppercase;letter-spacing:.2em;font-family:ui-monospace,monospace}
+.cores{display:flex;gap:12px}
+.cor{width:52px;height:52px;border-radius:50%;border:3px solid transparent}
+.cor[aria-pressed="true"]{border-color:var(--ink)}
+.btn{background:var(--ambar);color:#18201B;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:1.05rem}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.linha{display:flex;gap:10px;flex-wrap:wrap}
+.linha > *{flex:1;min-width:140px}
+.caixa{background:var(--surface);border:1.5px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cod{font-family:ui-monospace,monospace;font-size:1.6rem;letter-spacing:.25em;color:var(--ambar);word-break:break-all}
+.link{font-family:ui-monospace,monospace;font-size:.85rem;color:var(--ink-2);word-break:break-all;user-select:all}
+.aviso{color:var(--sos);font-size:.95rem;min-height:1.3em}
+/* tela da criança */
+#kid{gap:14px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.amigos{display:flex;gap:10px;flex-wrap:wrap;font-size:1rem}
+.amigo{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--rule)}
+.amigo i{width:12px;height:12px;border-radius:50%;display:block}
+.sozinho{color:var(--ink-2);font-size:1rem}
+.estado{font-size:.85rem;color:var(--ink-2)}
+.falar{align-self:center;width:min(62vw,240px);aspect-ratio:1;border-radius:50%;border:0;background:var(--ambar);color:#18201B;font-weight:800;font-size:1.3rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 0 10px rgba(255,176,0,.15);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .1s,box-shadow .2s}
+.falar small{font-weight:400;font-size:.85rem}
+.falar.gravando{transform:scale(.94);box-shadow:0 0 0 22px rgba(255,131,112,.35);background:var(--sos)}
+.piscar{align-self:center;background:transparent;border:2px solid var(--ambar);color:var(--ambar);border-radius:999px;padding:12px 28px;font-weight:800;font-size:1.1rem}
+.recados{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.recado{background:var(--surface);border:1.5px solid var(--rule);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem;font-weight:700}
+.recado span{font-size:2rem;line-height:1}
+.recado:active{border-color:var(--ambar)}
+.chegou{min-height:96px;display:flex;flex-direction:column;gap:8px}
+.cartao{background:var(--surface);border:2px solid var(--rule);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:1.05rem}
+.cartao .bola{width:18px;height:18px;border-radius:50%;flex:none}
+.cartao button{margin-left:auto;background:var(--ambar);color:#18201B;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
+.cadeado{align-self:center;background:transparent;border:0;color:var(--ink-2);font-size:.8rem;padding:10px;user-select:none;-webkit-user-select:none}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;z-index:9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+
+<!-- TELA DOS PAIS -->
+<main class="tela" id="setup">
+  <h1 class="marca">PIRILAMPO<i>.</i></h1>
+  <div class="pais">
+    <p><b>Para os pais.</b> Um walkie-talkie de recados para crianças. Só quem tem o código da sala entra, e cabem no máximo 4 aparelhos.</p>
+    <p>Não tem conta, não pede telefone, não pede localização e não guarda nada: o recado passa de um aparelho para o outro e some. A criança não escreve texto livre, só manda voz, recados prontos e "piscadas".</p>
+  </div>
+  <label for="nomeIn">Nome da criança
+    <input type="text" id="nomeIn" maxlength="14" autocomplete="off" placeholder="Manu">
+  </label>
+  <div>
+    <div class="estado" style="margin-bottom:8px">Cor do pirilampo</div>
+    <div class="cores" role="group" aria-label="Cor">
+      <button class="cor" type="button" data-cor="ambar" style="background:var(--ambar)" aria-label="Âmbar" aria-pressed="true"></button>
+      <button class="cor" type="button" data-cor="verde" style="background:var(--verde)" aria-label="Verde" aria-pressed="false"></button>
+      <button class="cor" type="button" data-cor="azul" style="background:var(--azul)" aria-label="Azul" aria-pressed="false"></button>
+      <button class="cor" type="button" data-cor="rosa" style="background:var(--rosa)" aria-label="Rosa" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="caixa">
+    <b>Primeira família</b>
+    <button class="btn" type="button" id="criar">Criar sala nova</button>
+    <div id="criada" hidden>
+      <div class="estado">Código da sala</div>
+      <div class="cod" id="codTxt"></div>
+      <div class="estado" style="margin-top:8px">Mande este link para o outro pai ou mãe:</div>
+      <div class="link" id="linkTxt"></div>
+      <div class="linha" style="margin-top:10px"><button class="btn sec" type="button" id="copiar">Copiar link</button></div>
+    </div>
+  </div>
+  <div class="caixa">
+    <b>Recebeu um código?</b>
+    <label for="codigoIn">Código de 8 letras
+      <input type="text" id="codigoIn" maxlength="8" autocomplete="off" placeholder="ABCD2345">
+    </label>
+  </div>
+  <p class="aviso" id="aviso" role="alert"></p>
+  <button class="btn" type="button" id="comecar">Começar</button>
+</main>
+
+<!-- TELA DA CRIANÇA -->
+<main class="tela" id="kid" hidden>
+  <div class="topo">
+    <div class="marca" style="font-size:1.8rem">PIRILAMPO<i>.</i></div>
+    <div class="estado" id="conexao">conectando…</div>
+  </div>
+  <div class="amigos" id="amigos"><span class="sozinho">Esperando o amigo acender…</span></div>
+  <div class="chegou" id="chegou" aria-live="polite"></div>
+  <button class="falar" type="button" id="falar" aria-label="Segure para falar"><span>FALAR</span><small>segure e fale</small></button>
+  <button class="piscar" type="button" id="piscar">✦ Piscar</button>
+  <div class="recados" id="recados"></div>
+  <button class="cadeado" type="button" id="cadeado">🔒 pais: segure 3 segundos</button>
+</main>
+
+<script>
+(function(){
+"use strict";
+var RECADOS = {
+  oi:{e:"👋", t:"Oi!"}, brincar:{e:"🎈", t:"Vem brincar?"}, saudade:{e:"💛", t:"Tô com saudade"},
+  noite:{e:"🌙", t:"Boa noite"}, sim:{e:"👍", t:"Sim!"}, nao:{e:"✋", t:"Agora não"}
+};
+var COR = {ambar:"#FFB000", verde:"#63C592", azul:"#6FB2FF", rosa:"#FF8FC0"};
+var ALFA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var $ = function(id){ return document.getElementById(id); };
+var cfg = {};
+function ler(){ try{ cfg = JSON.parse(localStorage.getItem("pirilampo") || "{}"); }catch(e){ cfg = {}; } }
+function salvar(){ try{ localStorage.setItem("pirilampo", JSON.stringify(cfg)); }catch(e){} }
+function novoCodigo(){ var a = new Uint32Array(8), s = ""; crypto.getRandomValues(a); for (var i=0;i<8;i++) s += ALFA[a[i] % ALFA.length]; return s; }
+function valido(c){ return /^[A-HJ-NP-Z2-9]{8}$/.test(c); }
+
+/* ---------- Tela dos pais ---------- */
+ler();
+var hash = (location.hash || "").replace("#","").toUpperCase();
+if (valido(hash)) { $("codigoIn").value = hash; history.replaceState(null, "", "/"); }
+else if (cfg.codigo) $("codigoIn").value = cfg.codigo;
+if (cfg.nome) $("nomeIn").value = cfg.nome;
+var corEscolhida = cfg.cor || "ambar";
+function marcaCor(){ document.querySelectorAll(".cor").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.cor === corEscolhida ? "true" : "false"); }); }
+marcaCor();
+document.querySelectorAll(".cor").forEach(function(b){ b.addEventListener("click", function(){ corEscolhida = b.dataset.cor; marcaCor(); }); });
+$("criar").addEventListener("click", function(){
+  var c = novoCodigo(); $("codigoIn").value = c;
+  $("codTxt").textContent = c; $("linkTxt").textContent = location.origin + "/#" + c; $("criada").hidden = false;
+});
+$("copiar").addEventListener("click", function(){
+  var t = $("linkTxt").textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $("copiar").textContent = "Copiado"; }, function(){ selecionar(); });
+  else selecionar();
+});
+function selecionar(){ var r = document.createRange(); r.selectNodeContents($("linkTxt")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+$("comecar").addEventListener("click", function(){
+  var nome = $("nomeIn").value.trim(), cod = $("codigoIn").value.trim().toUpperCase();
+  if (!nome) { $("aviso").textContent = "Escreva o nome da criança."; return; }
+  if (!valido(cod)) { $("aviso").textContent = "Crie uma sala ou digite o código de 8 letras que recebeu."; return; }
+  cfg = {nome:nome, cor:corEscolhida, codigo:cod}; salvar();
+  abrirKid();
+});
+
+/* ---------- Tela da criança ---------- */
+var ws = null, tentativa = 0, presentes = {}, pingT = 0, falou = false;
+function abrirKid(){
+  $("setup").hidden = true; $("kid").hidden = false;
+  var g = $("recados"); g.innerHTML = "";
+  Object.keys(RECADOS).forEach(function(k){
+    var b = document.createElement("button"); b.type = "button"; b.className = "recado";
+    b.innerHTML = "<span aria-hidden='true'>" + RECADOS[k].e + "</span>" + RECADOS[k].t;
+    b.addEventListener("click", function(){ enviar({t:"recado", k:k}); eco("Você mandou: " + RECADOS[k].t); });
+    g.appendChild(b);
+  });
+  conectar();
+}
+function conectar(){
+  var proto = location.protocol === "https:" ? "wss:" : "ws:";
+  ws = new WebSocket(proto + "//" + location.host + "/sala/" + cfg.codigo + "?nome=" + encodeURIComponent(cfg.nome) + "&cor=" + cfg.cor);
+  $("conexao").textContent = "conectando…";
+  ws.onopen = function(){ tentativa = 0; $("conexao").textContent = "acesa"; clearInterval(pingT); pingT = setInterval(function(){ try{ ws.send("ping"); }catch(e){} }, 25000); };
+  ws.onmessage = function(ev){ if (ev.data === "pong") return; var d; try{ d = JSON.parse(ev.data); }catch(e){ return; } receber(d); };
+  ws.onclose = function(ev){
+    clearInterval(pingT); presentes = {}; desenhaAmigos();
+    if (ev.code === 1006 && tentativa > 3) $("conexao").textContent = "sem internet";
+    else $("conexao").textContent = "religando…";
+    tentativa++; setTimeout(conectar, Math.min(15000, 1000 * Math.pow(2, tentativa)));
+  };
+}
+function enviar(o){ if (ws && ws.readyState === 1) { ws.send(JSON.stringify(o)); return true; } eco("Sem conexão agora. Tente de novo daqui a pouco."); return false; }
+function desenhaAmigos(){
+  var a = $("amigos"), nomes = Object.keys(presentes);
+  if (!nomes.length) { a.innerHTML = "<span class='sozinho'>Esperando o amigo acender…</span>"; return; }
+  a.innerHTML = "";
+  nomes.forEach(function(n){ var s = document.createElement("span"); s.className = "amigo"; s.innerHTML = "<i style='background:" + (COR[presentes[n]] || COR.ambar) + "'></i>"; s.appendChild(document.createTextNode(n + " está acesa")); a.appendChild(s); });
+}
+function receber(d){
+  if (d.t === "quem") { d.lista.forEach(function(p){ presentes[p.nome] = p.cor; }); desenhaAmigos(); return; }
+  if (d.t === "entrou") { presentes[d.nome] = d.cor; desenhaAmigos(); piscarTela(d.cor); return; }
+  if (d.t === "saiu") { delete presentes[d.nome]; desenhaAmigos(); return; }
+  if (d.t === "piscar") { piscarTela(d.cor, 3); cartao(d, d.de + " piscou para você ✦"); return; }
+  if (d.t === "recado" && RECADOS[d.k]) { piscarTela(d.cor); cartao(d, d.de + ": " + RECADOS[d.k].e + " " + RECADOS[d.k].t); falar(d.de + " mandou: " + RECADOS[d.k].t); return; }
+  if (d.t === "voz") { piscarTela(d.cor); var c = cartao(d, "Recado de voz de " + d.de); var b = document.createElement("button"); b.type = "button"; b.textContent = "▶ Ouvir"; b.addEventListener("click", function(){ new Audio(d.audio).play().catch(function(){ b.textContent = "não tocou"; }); }); c.appendChild(b); }
+}
+function cartao(d, texto){
+  var box = $("chegou"), c = document.createElement("div"); c.className = "cartao"; c.style.borderColor = COR[d.cor] || COR.ambar;
+  var bola = document.createElement("span"); bola.className = "bola"; bola.style.background = COR[d.cor] || COR.ambar;
+  c.appendChild(bola); c.appendChild(document.createTextNode(texto));
+  box.insertBefore(c, box.firstChild); while (box.children.length > 3) box.removeChild(box.lastChild);
+  return c;
+}
+function eco(texto){ var c = cartao({cor:cfg.cor}, texto); c.style.opacity = ".6"; setTimeout(function(){ if (c.parentNode) c.parentNode.removeChild(c); }, 2500); }
+function piscarTela(cor, vezes){
+  var f = $("flash"), n = (vezes || 1) * 2, i = 0; f.style.background = COR[cor] || COR.ambar;
+  if (navigator.vibrate) try{ navigator.vibrate([120,80,120]); }catch(e){}
+  (function passo(){ f.style.opacity = (i % 2 === 0) ? ".55" : "0"; i++; if (i < n) setTimeout(passo, 260); else f.style.opacity = "0"; })();
+}
+function falar(t){
+  if (!("speechSynthesis" in window) || !falou) return;
+  try{ var u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; u.rate = .95; speechSynthesis.speak(u); }catch(e){}
+}
+document.addEventListener("pointerdown", function(){ falou = true; }, {once:true});
+$("piscar").addEventListener("click", function(){ if (enviar({t:"piscar"})) { piscarTela(cfg.cor); eco("Você piscou ✦"); } });
+
+/* ---------- Gravar voz (segure para falar, até 8 s) ---------- */
+var rec = null, pedaços = [], fimT = 0, inicio = 0, stream = null;
+function tipoAudio(){
+  if (!window.MediaRecorder) return null;
+  var tipos = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
+  for (var i=0;i<tipos.length;i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(tipos[i])) return tipos[i];
+  return "";
+}
+async function comecarGravar(){
+  var tipo = tipoAudio();
+  if (tipo === null || !navigator.mediaDevices) { eco("Este aparelho não grava voz. Use os recados."); return; }
+  try{
+    stream = stream || await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
+    pedaços = []; rec = new MediaRecorder(stream, tipo ? {mimeType:tipo, audioBitsPerSecond:24000} : {audioBitsPerSecond:24000});
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) pedaços.push(e.data); };
+    rec.onstop = enviarVoz;
+    rec.start(); inicio = Date.now(); $("falar").classList.add("gravando"); $("falar").firstChild.textContent = "GRAVANDO";
+    fimT = setTimeout(pararGravar, 8000);
+  }catch(e){ eco("Precisa deixar usar o microfone. Peça ajuda a um adulto."); }
+}
+function pararGravar(){
+  clearTimeout(fimT); $("falar").classList.remove("gravando"); $("falar").firstChild.textContent = "FALAR";
+  if (rec && rec.state === "recording") rec.stop();
+}
+function enviarVoz(){
+  if (Date.now() - inicio < 600) { eco("Segure o botão enquanto fala."); return; }
+  var blob = new Blob(pedaços, {type: (rec && rec.mimeType) || "audio/mp4"});
+  var fr = new FileReader();
+  fr.onload = function(){ if (String(fr.result).length > 390000) { eco("Recado muito longo."); return; } if (enviar({t:"voz", audio:fr.result})) eco("Recado de voz enviado ✦"); };
+  fr.readAsDataURL(blob);
+}
+var falarB = $("falar");
+falarB.addEventListener("pointerdown", function(e){ e.preventDefault(); try{ falarB.setPointerCapture(e.pointerId); }catch(_){} comecarGravar(); });
+falarB.addEventListener("pointerup", pararGravar);
+falarB.addEventListener("pointercancel", pararGravar);
+falarB.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+/* ---------- Cadeado dos pais ---------- */
+var cadT = 0, cad = $("cadeado");
+cad.addEventListener("pointerdown", function(){ cad.textContent = "🔒 segurando…"; cadT = setTimeout(function(){ try{ sessionStorage.setItem("pirilampo-pais","1"); }catch(e){} location.reload(); }, 3000); });
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){ cad.addEventListener(ev, function(){ clearTimeout(cadT); cad.textContent = "🔒 pais: segure 3 segundos"; }); });
+
+/* ---------- Início ---------- */
+var pais = false; try{ pais = sessionStorage.getItem("pirilampo-pais") === "1"; sessionStorage.removeItem("pirilampo-pais"); }catch(e){}
+if (!pais && cfg.nome && valido(cfg.codigo) && !valido(hash)) abrirKid();
+})();
+</script>
+</body>
+</html>
